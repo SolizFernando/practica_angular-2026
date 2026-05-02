@@ -1,0 +1,105 @@
+<footer class="py-5 text-center text-light">
+
+  <!-- Newsletter -->
+  <section class="container mb-4">
+    <h2 class="fs-3 mb-3">Suscribite a nuestro newsletter</h2>
+
+    <form 
+      class="row justify-content-center g-2"
+      [formGroup]="newsletterForm" 
+      (ngSubmit)="onSubmit()"
+    >
+
+      <div class="col-12 col-md-6">
+        <input 
+          type="email"
+          class="form-control"
+          placeholder="Ingresá tu correo electrónico"
+          formControlName="email"
+          [ngClass]="{
+            'is-invalid': newsletterForm.get('email')?.invalid && newsletterForm.get('email')?.touched
+          }"
+        >
+
+        <div class="invalid-feedback text-start fs-6">
+          Por favor, ingresa un correo electrónico válido.
+        </div>
+      </div>
+
+      <div class="col-auto">
+        <button 
+          type="submit" 
+          class="btn btn-outline-light"
+          [disabled]="isSubmitting || newsletterForm.invalid"
+        >
+          Suscribirse
+          <span *ngIf="showSpinner" class="spinner-border spinner-border-sm ms-2"></span>
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Redes -->
+  <section class="container">
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+
+      <a href="https://x.com/angular" target="_blank" class="text-light text-decoration-none">
+        <i class="bi bi-twitter"></i> Twitter
+      </a>
+
+      <a href="https://www.youtube.com/angular" target="_blank" class="text-light text-decoration-none">
+        <i class="bi bi-youtube"></i> Youtube
+      </a>
+
+      <a href="https://discord.gg/angular" target="_blank" class="text-light text-decoration-none">
+        <i class="bi bi-discord"></i> Discord
+      </a>
+
+      <a href="https://github.com/angular/angular" target="_blank" class="text-light text-decoration-none">
+        <i class="bi bi-github"></i> GitHub
+      </a>
+
+    </div>
+  </section>
+
+</footer>
+
+<!--  MODAL DE CONFIRMACIÓN -->
+<div 
+  *ngIf="showModal" 
+  class="modal fade d-block" 
+  [ngClass]="{'show': showModal}" 
+  (click)="closeModal()"
+>
+
+  <div 
+    class="modal-dialog modal-dialog-centered" 
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="modal-content text-dark">
+
+      <div class="modal-header">
+        <h5 class="modal-title">¡Suscripción exitosa!</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <i class="bi bi-envelope-check text-success fs-2"></i>
+        <p class="mb-0 mt-2">
+          ¡Gracias por suscribirte a nuestro newsletter!
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark w-100" (click)="closeModal()">
+          Aceptar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

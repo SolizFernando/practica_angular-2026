@@ -1,0 +1,149 @@
+<section class="product-list-section py-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <ng-container *ngFor="let producto of productosDestacados">
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngIf="producto.cantidadDisponible > 0">
+
+          <div class="card product-container h-100">
+
+            <div class="card-body p-0 d-flex flex-column align-items-center">
+
+              <!-- imagen del producto -->
+              <div class="product-card">
+                <img [src]="producto.imagen" class="product-image" [alt]="producto.nombre">
+              </div>
+
+              <!-- info del producto -->
+              <div class="product-info">
+
+                <!-- nombre -->
+                <h5 class="product-name fw-bold">
+                  {{ producto.nombre }}
+                </h5>
+
+                <!-- precio original (tachado si hay descuento) -->
+                <h5 class="original-product-price" [ngClass]="{'without-discount': !producto.descuentoPorcentaje}">
+                  {{ producto.precioOriginal | customCurrency }}
+                </h5>
+
+                <!-- precio actual + descuento -->
+                <div class="price-discount gap-2">
+
+                  <h5 class="product-price fw-bold">
+                    {{ producto.precio | customCurrency }}
+                  </h5>
+
+                  <h5 class="discount-percentage fw-bold" *ngIf="producto.descuentoPorcentaje">
+                    {{ producto.descuentoPorcentaje }}% OFF
+                  </h5>
+
+                </div>
+
+                <!-- acciones -->
+                <div class="buttons-container gap-2 mt-2">
+
+                  <button class="btn-buy" (click)="agregarAlCarrito(producto)" data-bs-toggle="modal" data-bs-target="#modal-cart">
+                    COMPRAR
+                  </button>
+
+                  <button class="btn-shopping-cart btn btn-light" data-bs-toggle="modal" data-bs-target="#modal-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </ng-container>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Modal del Carrito -->
+<div class="modal fade" id="modal-cart" tabindex="-1" aria-labelledby="modal-cart-label" aria-hidden="true">
+  <div class="modal-dialog modal-lg cart-modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modal-cart-label">Carrito de Compras</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="arrayCarrito.length === 0" class="text-center">
+          <p>El carrito está vacío.</p>
+        </div>
+        <div *ngIf="arrayCarrito.length > 0">
+          <div class="cart-item" *ngFor="let item of arrayCarrito">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="cart-item-image">
+                <img [src]="item.imagen" [alt]="item.nombre">
+              </div>
+              <div class="cart-item-details flex-grow-1">
+                <h6 class="fw-bold">{{ item.nombre }}</h6>
+                <p class="mb-1">Precio unitario: {{ item.precio | customCurrency }}</p>
+                <p class="mb-1">Cantidad: {{ item.cantidad }}</p>
+                <p class="mb-0">Subtotal: {{ (item.precio * item.cantidad) | customCurrency }}</p>
+              </div>
+              <div class="d-flex flex-column align-items-end gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-sm btn-outline-secondary" (click)="decrementarCantidad(item)">-</button>
+                  <span>{{ item.cantidad }}</span>
+                  <button class="btn btn-sm btn-outline-secondary" (click)="incrementarCantidad(item)">+</button>
+                </div>
+                <button class="btn btn-sm btn-secondary" (click)="eliminarDelCarrito(item)">Eliminar</button>
+              </div>
+            </div>
+            <hr>
+          </div>
+          <div class="d-flex justify-content-between align-items-center fw-bold">
+            <span>Total a abonar:</span>
+            <span>{{ calcularTotal() | customCurrency }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-dark" (click)="realizarCompra()" data-bs-dismiss="modal" *ngIf="arrayCarrito.length > 0">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmación de compra -->
+<div 
+  *ngIf="showPurchaseModal" 
+  class="modal fade d-block" 
+  [ngClass]="{'show': showPurchaseModal}"
+  (click)="closePurchaseModal()"
+>
+  <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+    <div class="modal-content text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">¡Compra realizada!</h5>
+        <button type="button" class="btn-close" (click)="closePurchaseModal()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <i class="bi bi-check-circle text-success fs-2"></i>
+        <p class="mb-0 mt-2">
+          Tu compra se ha confirmado correctamente. ¡Gracias por tu pedido!
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-dark w-100" (click)="closePurchaseModal()">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

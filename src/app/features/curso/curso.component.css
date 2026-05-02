@@ -1,0 +1,29 @@
+/* Estilos del componente curso */
+
+.course-container {
+    background-color: var(--cream-color);
+    padding: 2rem 0;
+}
+
+/* Contenedor del formulario usando Bootstrap card */
+.course-form-container {
+    max-width: 600px;
+}
+
+/* Título de secciones */
+.section-title {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-top: 30px;
+}
+
+/* Total general */
+.total-general {
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+/* Tabla resumen usando Bootstrap */
+.summary-table {
+    margin-top: 20px;
+}

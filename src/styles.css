@@ -1,0 +1,65 @@
+/* ===== variables globales ===== */
+:root {
+    --background-color: #ffffff;
+    --text-color: #333333; 
+    --primary-color: #1a1a1a;
+    --secondary-color: #ff7f00; 
+    --accent-color: #ff9900; 
+    --card-color: #ffffff;
+    --light-text-color: #ffffff;
+    --dark-text-color: #1a1a1a;
+    --title-color: #000000;    
+    --text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+    --hover-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    --default-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    --card-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    --border-radius: 15px;
+    --main-font: Arial, sans-serif;
+    --grey-color: #D3D3D3;
+    --vanilla-color: #FFEB7F;
+    --cream-color: #f7f7ef;
+    --dark-blue: #2c3e50;
+}
+
+/* ===== reset de estilos ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--main-font);
+}
+
+/* ===== estilos base ===== */
+
+html {
+  overflow-y: scroll;
+}
+
+html, body {    
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ===== estilos de sección ===== */
+.section-title {
+    font-size: 2.0em;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--title-color);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: var(--text-shadow);
+}
+
+/* ===== contenedor principal ===== */
+.container-fluid {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    background-color: var(--primary-color);
+}
+

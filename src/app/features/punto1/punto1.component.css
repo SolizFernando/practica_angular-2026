@@ -1,0 +1,94 @@
+/* contenedor general del slider */
+.slide-container {
+  background: var(--cream-color);
+}
+
+/* fondo del slide */
+.slide-background {
+  background: var(--card-color);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  min-height: 360px;
+}
+
+/* contenido (texto + imagen) */
+.slide-content {
+  color: var(--primary-color);
+}
+
+/* imagen del slide */
+.slide-img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+/* título */
+.slide-content h2 {
+  text-shadow: var(--text-shadow);
+}
+
+/* descripción */
+.slide-content p {
+  max-width: 800px;
+  line-height: 1.5;
+
+  white-space: pre-line;
+  text-align: justify;
+  font-size: 1rem;
+}
+
+/* botones de navegación */
+.btn-nav {
+  background: none;
+  border: none;
+  font-size: 2rem;
+}
+
+/* iconos de navegación */
+.btn-nav i {
+  font-size: 2rem;
+}
+
+/* responsividad tablet */
+@media (max-width: 768px) {
+
+  .slide-img {
+    max-width: 220px;
+  }
+
+  .btn-nav {
+    font-size: 1.4rem;
+  }
+
+  .btn-nav i {
+    font-size: 1.4rem;
+  }
+
+  .slide-content p {
+    font-size: 0.9rem;
+  }
+}
+
+/* responsividad mobiles */
+@media (max-width: 576px) {
+
+  .slide-img {
+    max-width: 140px;
+  }
+
+  .btn-nav {
+    font-size: 0.8rem;
+  }
+
+  .btn-nav i {
+    font-size: 0.8rem;
+  }
+
+  .slide-content p {
+    font-size: 0.75rem;
+    text-align: left;
+  }
+}

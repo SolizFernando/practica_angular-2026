@@ -1,0 +1,89 @@
+<!-- Contenedor principal del juego -->
+<div class="game-container py-5 w-100">
+  <!-- Header del juego (título + descripción + acciones) -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 col-lg-10">
+      <!-- Card principal del juego -->
+      <div class="card border-0 shadow-sm p-4">
+        <!-- Barra superior: información + botones de control -->
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 mb-4">
+          <!-- Información del juego -->
+          <div>
+            <h2 class="mb-2">Juego de Memoria</h2>
+            <p class="mb-0 text-muted">Descubre las 6 parejas antes de quedarte sin intentos.</p>
+          </div>
+          <!-- Botones de control del juego -->
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-dark" (click)="reiniciarJuego()">REINICIAR</button>
+            <button class="btn btn-dark" (click)="iniciarJuego()">INICIAR</button>
+            <button class="btn btn-dark" (click)="intentar()" [disabled]="!juegoIniciado || juegoTerminado || puedeIntentar">INTENTAR</button>
+          </div>
+        </div>
+        <!-- Panel de estado del juego (intentos, pares y mensaje) -->
+        <div class="row g-3 mb-4 text-center">
+          <!-- Intentos restantes -->
+          <div class="col-12 col-sm-4">
+            <div class="status-box p-3 rounded bg-light">
+              <p class="mb-1 fw-bold">Intentos restantes</p>
+              <p class="display-6 mb-0">{{ intentosRestantes }}</p>
+            </div>
+          </div>
+          <!-- Pares encontrados -->
+          <div class="col-12 col-sm-4">
+            <div class="status-box p-3 rounded bg-light">
+              <p class="mb-1 fw-bold">Pares encontrados</p>
+              <p class="display-6 mb-0">{{ paresEncontrados }} / {{ paresTotal }}</p>
+            </div>
+          </div>
+          <!-- Estado del juego -->
+          <div class="col-12 col-sm-4">
+            <div class="status-box p-3 rounded bg-light">
+              <p class="mb-1 fw-bold">Estado</p>
+              <p class="mb-0 text-secondary">{{ mensaje }}</p>
+            </div>
+          </div>
+        </div>
+        <!-- Tablero de cartas -->
+        <div class="row g-3 justify-content-center">
+          <!-- Render dinámico de cartas -->
+          <div class="col-6 col-sm-4 col-md-3" *ngFor="let card of cartas">
+            <!-- Carta individual del juego -->
+            <div class="card card-memory" [class.flipped]="card.volteado || card.descubierto" (click)="seleccionarCarta(card)">
+              <!-- Frente de la carta (visible cuando está descubierta) -->
+              <div *ngIf="card.volteado || card.descubierto" class="card-face card-front">
+                <span>{{ card.valor }}</span>
+              </div>
+              <!-- Dorso de la carta (estado oculto) -->
+              <div *ngIf="!(card.volteado || card.descubierto)" class="card-face card-back">
+                <i class="bi bi-question-lg"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de resultado final del juego -->
+  <div *ngIf="juegoTerminado" class="modal fade d-block show" (click)="reiniciarJuego()">
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content rounded-3">
+        <div class="modal-header border-0 pb-0 px-3 pt-3">
+          <h5 class="modal-title fs-5">Juego terminado</h5>
+          <button type="button" class="btn-close" (click)="reiniciarJuego()"></button>
+        </div>
+        <div class="modal-body text-center px-3 py-3">
+          <i class="bi bi-trophy text-success fs-1" *ngIf="paresEncontrados === paresTotal"></i>
+          <i class="bi bi-emoji-frown text-danger fs-1" *ngIf="paresEncontrados !== paresTotal"></i>
+          <p class="mb-0 mt-3">
+            {{ paresEncontrados === paresTotal ? '¡Ganaste! Todas las parejas fueron descubiertas.' : 'Se acabaron los intentos. Vuelve a intentarlo.' }}
+          </p>
+        </div>
+        <div class="modal-footer border-0 pt-0 px-3 pb-3">
+          <button type="button" class="btn btn-dark w-100" (click)="reiniciarJuego()">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

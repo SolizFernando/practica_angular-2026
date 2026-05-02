@@ -1,0 +1,140 @@
+<div class="course-container py-4">
+  <!-- Formulario para registrar nuevas inscripciones de cursos -->
+  <div class="container mt-4 course-form-container card shadow mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+      <h5 class="form-title card-title">Formulario de Inscripción</h5>
+      <form class="course-form" #inscripcionForm="ngForm" (ngSubmit)="registrarInscripcion()">
+        <div class="mb-3">
+          <label for="dni" class="form-label">DNI</label>
+          <input
+            [(ngModel)]="dni"
+            type="text"
+            class="form-control"
+            id="dni"
+            name="dni"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="cursoNombre" class="form-label">Curso</label>
+          <input
+            [(ngModel)]="cursoNombre"
+            type="text"
+            class="form-control"
+            id="cursoNombre"
+            name="cursoNombre"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="precio" class="form-label">Precio del curso</label>
+          <input
+            [(ngModel)]="precioCurso"
+            (ngModelChange)="actualizarPrecioTotal()"
+            type="number"
+            class="form-control"
+            id="precio"
+            name="precio"
+            min="0"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="categoriaAlumno" class="form-label">Categoría del alumno</label>
+          <select
+            [(ngModel)]="categoriaAlumno"
+            (change)="actualizarPrecioTotal()"
+            class="form-select"
+            id="categoriaAlumno"
+            name="categoriaAlumno"
+            required>
+            <option [ngValue]="1">Estudiante</option>
+            <option [ngValue]="2">Egresado</option>
+            <option [ngValue]="3">Particular</option>
+          </select>
+        </div>
+
+        <div *ngIf="precioCurso && categoriaAlumno" class="mb-3">
+          <label class="form-label">Precio total</label>
+          <input
+            [value]="precioTotal | customCurrency"
+            type="text"
+            class="form-control"
+            readonly>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            [(ngModel)]="email"
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required>
+        </div>
+
+        <button type="submit" class="btn btn-dark submit-button">Registrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla de datos (ngx-datatable) que muestra todas las inscripciones realizadas -->
+  <div class="container mt-4 course-list-container card shadow" *ngIf="existenInscripciones()" style="max-width: 1200px;">
+    <div class="card-body mt-5">
+      <h5 class="section-title">Inscripciones Realizadas</h5>
+      <ngx-datatable
+        class="material"
+        [rows]="inscripciones"
+        [columnMode]="'force'"
+        [headerHeight]="30"
+        [footerHeight]="30"
+        [rowHeight]="'auto'">
+        <ngx-datatable-column name="DNI" prop="dni"></ngx-datatable-column>
+        <ngx-datatable-column name="Curso" prop="curso"></ngx-datatable-column>
+        <ngx-datatable-column name="Categoría">
+          <ng-template ngx-datatable-cell-template let-row="row">
+            {{ obtenerNombreCategoria(row.categoriaAlumno) }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Precio">
+          <ng-template ngx-datatable-cell-template let-row="row">
+            {{ row.precio | customCurrency }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Fecha">
+          <ng-template ngx-datatable-cell-template let-row="row">
+            {{ row.fechaInscripcion | date:'dd/MM/yyyy' }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+      </ngx-datatable>
+    </div>
+  </div>
+
+  <!-- Tabla resumen con cantidad e importe acumulado por categoría de alumno -->
+  <div class="container mt-4 course-summary-container card shadow" *ngIf="existenInscripciones()" style="max-width: 1200px;">
+    <div class="card-body">
+      <h5 class="section-title">Resumen de Inscripciones</h5>
+      <table class="table table-bordered summary-table">
+        <thead>
+          <tr>
+            <th>Categoría de Alumno</th>
+            <th>Cantidad de Inscripciones</th>
+            <th>Precio Acumulado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let resumen of resumenes">
+            <td>{{ resumen.etiqueta }}</td>
+            <td>{{ resumen.cantidadInscripciones }}</td>
+            <td>{{ resumen.precioAcumulado | customCurrency }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="total-general">
+        <strong>Total general: </strong>{{ totalGeneral | customCurrency }}
+      </div>
+    </div>
+  </div>
+</div>

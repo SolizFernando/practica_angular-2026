@@ -1,0 +1,86 @@
+/* contenedor principal del juego */
+.game-container {
+  background-color: var(--cream-color);
+}
+
+/* cartas del juego */
+.card-memory {
+  min-height: 120px;
+  border-radius: 1rem;
+  border: 1px solid var(--primary-color);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-color);
+}
+
+/* efecto hover en cartas */
+.card-memory:hover {
+  transform: translateY(-2px);
+  transition: transform 0.15s ease-in-out;
+}
+
+/* caras de las cartas */
+.card-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* cara frontal */
+.card-front {
+  color: var(--primary-color);
+}
+
+/* dorso de la carta */
+.card-back {
+  background-color: var(--primary-color);
+  color: var(--light-text-color);
+  background-image: radial-gradient(circle at center, rgba(255,255,255,0.18) 0%, transparent 30%);
+}
+
+/* caja de estado */
+.status-box {
+  min-height: 120px;
+}
+
+/* reset de párrafos en estado */
+.status-box p {
+  margin-bottom: 0;
+}
+
+/* contenido del modal */
+.modal-content {
+  background-color: var(--card-color);
+}
+
+/* título del modal */
+.modal-title {
+  color: var(--primary-color);
+}
+
+/* responsividad tablet */
+@media (max-width: 768px) {
+  .status-box {
+    min-height: auto;
+  }
+}
+
+/* responsividad mobiles */
+@media (max-width: 576px) {
+  .card-memory {
+    min-height: 100px;
+  }
+
+  .card-face {
+    font-size: 1.6rem;
+  }
+}
